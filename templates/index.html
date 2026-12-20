@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9ee">
+  <title>DreamSpace — твоя карта желаний</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>✿</span> dreamspace</a>
+    <span class="top-note">сохраняй то, к чему хочешь прийти</span>
+    <a class="top-link" href="#board">Моя доска <b>↗</b></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">✧ YOUR DREAMS, IN PICTURES ✧</p>
+        <h1>Представь свою<br><em>будущую жизнь.</em></h1>
+        <p>Собери её по кусочкам: добавляй фотографии мест, вещей и моментов, о которых мечтаешь. Подписывай каждую картинку и возвращайся к своему вдохновению.</p>
+        <a class="button" href="#create">Добавить первую мечту <span>↓</span></a>
+        <div class="hero-note">♡ большая мечта начинается с образа</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-note note-top">my vision<br>my future ✧</div>
+        <div class="sample sample-a"><div class="sample-photo sample-sea">☼</div><span>море и путешествия</span></div>
+        <div class="sample sample-b"><div class="sample-photo sample-flowers">✿</div><span>больше красоты вокруг</span></div>
+        <div class="sample sample-c"><div class="sample-photo sample-home">⌂</div><span>уютное пространство</span></div>
+        <div class="art-note note-bottom">2027 · dream it gently</div>
+        <span class="doodle doodle-heart">♡</span><span class="doodle doodle-star">✧</span>
+      </div>
+    </section>
+
+    <section class="create-section" id="create">
+      <div class="section-title">
+        <p class="eyebrow">MAKE IT VISUAL</p>
+        <h2>Добавь мечту на <em>доску</em></h2>
+        <p>Выбери изображение, придумай подпись — и твоя карта станет чуть ближе к реальности. Кликни по карточке, чтобы перевернуть и увидеть заметку.</p>
+      </div>
+      <form id="card-form" class="create-card">
+        <div class="upload-column">
+          <label class="upload-box" for="image-input" id="upload-box">
+            <img id="image-preview" alt="Предпросмотр выбранного изображения">
+            <span class="upload-placeholder" id="upload-placeholder"><b>＋</b><strong>Добавить изображение</strong><small>JPG, PNG, WEBP или GIF · до 5 МБ</small></span>
+          </label>
+          <input type="file" id="image-input" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required>
+          <button type="button" class="text-button" id="change-image">Выбрать другое фото</button>
+        </div>
+        <div class="fields">
+          <label for="title">Подпись на карточке</label>
+          <input id="title" name="title" maxlength="100" placeholder="Например: встречать рассвет у океана" required>
+          <label for="caption">Заметка на обороте <span>необязательно</span></label>
+          <textarea id="caption" name="caption" maxlength="400" rows="3" placeholder="Почему я этого хочу? Что я почувствую?"></textarea>
+          <label for="category">Категория мечты</label>
+          <select id="category" name="category">
+            <option>Путешествия</option>
+            <option>Дом и уют</option>
+            <option>Карьера и учёба</option>
+            <option>Финансы</option>
+            <option>Любовь и близкие</option>
+            <option>Здоровье</option>
+            <option>Саморазвитие</option>
+            <option>Впечатления</option>
+            <option>Другое</option>
+          </select>
+          <button class="button submit" type="submit">Прикрепить к моей карте <span>✿</span></button>
+          <p class="message" id="form-message" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="board-section" id="board">
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">A COLLAGE OF YOUR FUTURE</p>
+          <h2>Моя карта <em>желаний</em></h2>
+        </div>
+        <div class="counter" id="card-count">0 карточек</div>
+      </div>
+      <div class="board-hint">
+        <span>↔ перетащи карточку</span>
+        <span>↻ кликни, чтобы перевернуть</span>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="Все">Все мечты</button>
+        <button class="filter" data-filter="В процессе">В процессе</button>
+        <button class="filter" data-filter="Воплощено">Воплощено</button>
+      </div>
+      <div class="vision-board" id="vision-board">
+        <div class="cards-canvas" id="cards-grid">
+          <div class="empty-state">
+            <span>✧</span>
+            <h3>Твоя доска пока чистая</h3>
+            <p>Добавь первое изображение, которое напоминает о твоей мечте.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <span>✿</span>
+      <p>Сначала ты представляешь это. Потом — живёшь этим.</p>
+      <small>DREAMSPACE · MADE OF LITTLE DREAMS</small>
+    </section>
+  </main>
+
+  <footer>
+    <span>dreamspace © 2027</span>
+    <span>твоя жизнь — твой moodboard ♡</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
